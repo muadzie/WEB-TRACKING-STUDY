@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PENGUMUMAN KELULUSAN - SMA PGRI 1 SUBANG</title>
+
 <style>
     @page {
         size: A4;
@@ -13,25 +14,24 @@
     @media print {
         body { 
             background: none !important; 
-            padding: 0 !important; 
             margin: 0 !important; 
+            padding: 0 !important; 
         }
         .container-print { 
             box-shadow: none !important; 
             margin: 0 !important; 
             width: 210mm !important; 
             height: 297mm !important; 
-            padding: 10mm 20mm !important; 
+            padding: 8mm 15mm !important; /* Padding atas dikurangi agar teks naik */
             overflow: hidden !important; 
-            page-break-after: avoid;
         }
         .nav-fixed { display: none !important; }
     }
 
     body { 
-        background-color: #525659; 
+        background-color: white; 
         margin: 0; 
-        padding: 20px; 
+        padding: 10px; 
         font-family: "Times New Roman", Times, serif; 
     }
     
@@ -40,48 +40,64 @@
         width: 210mm;
         min-height: 297mm;
         margin: 0 auto;
-        padding: 15mm 20mm;
+        padding: 10mm 15mm;
         box-sizing: border-box;
         box-shadow: 0 0 10px rgba(0,0,0,0.5);
         position: relative;
     }
 
-    .header-table { width: 100%; border-bottom: 5px double black; margin-bottom: 15px; padding-bottom: 8px; }
-    .logo-col { width: 15%; text-align: left; }
-    .logo-pgri { width: 85px; height: auto; }
+    /* HEADER / KOP - Dipersempit spasi bawahnya */
+    .header-table { width: 100%; border-bottom: 5px double black; margin-bottom: 10px; padding-bottom: 5px; }
+    .logo-col { width: 15%; text-align: left; vertical-align: middle;}
+    .logo-pgri { width: 95px; height: auto; }
     .text-col { width: 85%; text-align: center; }
-    .text-col h4 { margin: 0; font-size: 13pt; font-weight: bold; line-height: 1.2; }
-    .text-col h3 { margin: 2px 0; font-size: 17pt; font-weight: bold; }
-    .text-col p { margin: 0; font-size: 8.5pt; }
+    .text-col h4 { margin: 0; font-size: 11pt; font-weight: bold; line-height: 1.1; }
+    .text-col h3 { margin: 2px 0; font-size: 16pt; font-weight: bold; }
+    .text-col p { margin: 0; font-size: 8pt; }
 
-    .nomor-surat { text-align: center; margin: 15px 0; }
-    .nomor-surat h2 { text-decoration: underline; margin-bottom: 5px; font-size: 15pt; text-transform: uppercase; }
+    /* NOMOR SURAT - Margin dikurangi */
+    .nomor-surat { text-align: center; margin: 10px 0; }
+    .nomor-surat h2 { text-decoration: underline; margin-bottom: 2px; font-size: 14pt; text-transform: uppercase; }
     .nomor-surat p { margin: 0; font-size: 11pt; }
 
-    .isi-surat { text-align: justify; font-size: 11pt; line-height: 1.3; margin-bottom: 10px; }
-    .isi-surat ol { margin-top: 5px; margin-bottom: 5px; padding-left: 25px; }
+    /* ISI SURAT - Line height dikurangi sedikit */
+    .isi-surat { text-align: justify; font-size: 10.5pt; line-height: 1.2; margin-bottom: 5px; }
+    .isi-surat ol { margin-top: 2px; margin-bottom: 2px; padding-left: 20px; }
 
-    .tabel-identitas { width: 100%; margin: 10px 0; font-size: 11pt; border-collapse: collapse; }
-    .tabel-identitas td { padding: 3px 0; vertical-align: top; }
+    /* TABEL IDENTITAS */
+    .tabel-identitas { width: 100%; margin: 5px 0; font-size: 10.5pt; border-collapse: collapse; }
+    .tabel-identitas td { padding: 1px 0; vertical-align: top; }
     .tabel-identitas td:first-child { width: 30%; }
-    .tabel-identitas td:nth-child(2) { width: 3%; text-align: center; }
 
-    .pernyataan-kiri { text-align: left; font-size: 11pt; margin: 15px 0 5px 0; }
-
+    /* PERNYATAAN & KOTAK HASIL */
+    .pernyataan-kiri { text-align: left; font-size: 10.5pt; margin: 8px 0 3px 0; }
     .kotak-hasil {
-        border: 3px solid black;
+        border: 2px solid black;
         width: fit-content;
-        margin: 10px auto 25px auto;
-        padding: 6px 45px;
-        font-size: 20pt;
+        margin: 5px auto 10px auto;
+        padding: 5px 40px;
+        font-size: 18pt;
         font-weight: bold;
         text-align: center;
         text-transform: uppercase;
     }
 
-    .wrapper-ttd { width: 100%; margin-top: 10px; }
-    .ttd-kanan { float: right; width: 45%; text-align: left; font-size: 11pt; }
-    .nama-kepsek { margin-top: 60px; font-weight: bold; text-decoration: underline; }
+    /* TTD - Kunci utama biar tidak bocor ke hal 2 */
+    .wrapper-ttd { width: 100%; margin-top: 5px; position: relative; }
+    .ttd-kanan { float: right; width: 280px; text-align: center; font-size: 10.5pt; position: relative; }
+    
+    .area-ttd-cap {
+        position: relative;
+        height: 95px; /* Dikurangi dari 120px */
+        margin: 2px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .img-ttd { height: 85px; position: absolute; z-index: 1; left: 50%; transform: translateX(-30%); }
+    .img-cap { height: 100px; position: absolute; z-index: 2; left: 45%; transform: translateX(-65%); top: -5px; opacity: 0.85; }
+
+    .nama-kepsek { margin-top: 0; font-weight: bold; text-decoration: underline; position: relative; z-index: 3; }
 
     .nav-fixed { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 9999; }
     .btn-aksi { padding: 12px 24px; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; color: white; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
@@ -104,8 +120,9 @@
                 <img src="<?= base_url('logo%20pgri.png') ?>" class="logo-pgri">
             </td>
             <td class="text-col">
-                <h4>YAYASAN PEMBINA LEMBAGA PENDIDIKAN</h4>
-                <h4>PENDIDIKAN DASAR DAN MENENGAH (YPLP DIKDASMEN PGRI)</h4>
+                <h4>PERWAKILAN YAYASAN PEMBINA LEMBAGA PENDIDIKAN </h4>
+                <h4>PENDIDIKAN DASAR DAN MENENGAH PERSATUAN GURU REPUBLIK INDONESIA</h4>
+                <h4>(YPLP DIKDASMEN PGRI) KABUPATEN SUBANG</h4>
                 <h3>SMA PGRI 1 SUBANG</h3>
                 <p>TERAKREDITASI "A" (AMAT BAIK)</p>
                 <p>Jl. Otto Iskandardinata No. 83 Kel. Karanganyar Subang 41211 Website: www.smapgri1subang.com</p>
@@ -149,14 +166,18 @@
         Demikian Pengumuman Kelulusan ini kami sampaikan, atas segala perhatian kami ucapkan terima kasih.
     </div>
 
-    <div class="wrapper-ttd">
-        <div class="ttd-kiri">.</div>
+<div class="wrapper-ttd">
         <div class="ttd-kanan">
-            <p>Subang, 05 Mei 2026</p>
-            <p>Kepala SMA PGRI 1 Subang,</p>
+            <p style="margin-bottom: 5px;">Subang, 05 Mei 2026</p>
+            <p style="margin-bottom: 0;">Kepala SMA PGRI 1 Subang,</p>
+            
+            <div class="area-ttd-cap">
+                <img src="<?= base_url('CAP%20BASAH%20PGRI.png') ?>" class="img-cap">
+                <img src="<?= base_url('TTD%20PGRI.png') ?>" class="img-ttd">
+            </div>
             
             <p class="nama-kepsek">Drs. H. Asep Kahlan Husen, M.MPd.</p>
-            <p>NIP. 19680111 199403 1 006</p>
+            <p style="margin-top: 0;">NIP. 19680111 199403 1 006</p>
         </div>
         <div style="clear: both;"></div>
     </div>
