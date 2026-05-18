@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Sistem - SMA PGRI 1 SUBANG</title>
+    <link rel="icon" type="image/png" href="<?= base_url('logo%20pgri.png') ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -36,6 +37,8 @@
             border: 1px solid white;
             text-align: center;
         }
+
+        .logo-login { height: 65px; width: auto; margin-bottom: 15px; }
 
         .brand-logo {
             background: var(--accent-gradient);
@@ -118,8 +121,8 @@
 <body>
 
 <div class="login-card">
-    <div class="brand-logo">
-        <i class="fa-solid fa-user-shield"></i>
+    <div class="brand-logo" style="background:none;box-shadow:none;">
+        <img src="<?= base_url('logo%20pgri.png') ?>" alt="Logo SMA PGRI 1 Subang" style="width:80px;height:auto;">
     </div>
     
     <div class="login-header">
@@ -172,21 +175,51 @@
     </div>
 </div>
 
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-content">
+        <img src="<?= base_url('logo%20pgri.png') ?>" alt="Loading..." class="loading-logo">
+        <p>Memproses login...</p>
+    </div>
+</div>
+
+<style>
+.loading-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 99999;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.loading-overlay.active {
+    opacity: 1; pointer-events: all;
+}
+.loading-content { text-align: center; }
+.loading-logo { width: 80px; height: auto; animation: pulse-load 1.2s ease-in-out infinite; }
+.loading-content p { margin-top: 20px; font-weight: 700; color: #0f172a; font-size: 16px; animation: fade-load 1.2s ease-in-out infinite; }
+@keyframes pulse-load { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
+@keyframes fade-load { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+</style>
+
 <script>
-    function togglePassword() {
-        const passwordField = document.getElementById('passwordField');
-        const eyeIcon = document.getElementById('eyeIcon');
-        
-        if (passwordField.type === 'password') {
-            passwordField.type = 'text';
-            eyeIcon.classList.remove('fa-eye');
-            eyeIcon.classList.add('fa-eye-slash');
-        } else {
-            passwordField.type = 'password';
-            eyeIcon.classList.remove('fa-eye-slash');
-            eyeIcon.classList.add('fa-eye');
-        }
+function togglePassword() {
+    const passwordField = document.getElementById('passwordField');
+    const eyeIcon = document.getElementById('eyeIcon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
     }
+}
+document.querySelector('form')?.addEventListener('submit', function() {
+    document.getElementById('loadingOverlay').classList.add('active');
+});
 </script>
 
 </body>

@@ -50,7 +50,7 @@ ServerSignature Off
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /db_kelulusanpgri_skl/public/
+    RewriteBase /si_skl-tracking/si_skl-tracking/public/
     
     # Check for index.php in the URL and redirect if found
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /.*index\.php\ HTTP/

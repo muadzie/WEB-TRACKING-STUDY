@@ -16,7 +16,7 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-        public string $baseURL = 'http://localhost/db_kelulusanpgri_skl/public/';
+        public string $baseURL = 'http://localhost/si_skl-tracking/si_skl-tracking/public/';
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
      * If you want to accept multiple Hostnames, set this.
@@ -59,7 +59,7 @@ class App extends BaseConfig
      *
      * WARNING: If you set this to 'PATH_INFO', URIs will always be URL-decoded!
      */
-    public string $uriProtocol = 'PATH_INFO';
+    public string $uriProtocol = 'REQUEST_URI';
 
     /*
     |--------------------------------------------------------------------------

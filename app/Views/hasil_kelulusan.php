@@ -147,11 +147,11 @@
 
     <table class="tabel-identitas">
         <tr><td>Nama Peserta Didik</td><td>:</td><td><strong><?= strtoupper($siswa['nama_siswa']) ?></strong></td></tr>
-        <tr><td>Kelas</td><td>:</td><td>XII MIPA 2</td></tr>
-        <tr><td>Tempat dan Tanggal Lahir</td><td>:</td><td>Subang, 16 Januari 2005</td></tr>
-        <tr><td>Nama Orang Tua</td><td>:</td><td>Dadan Gunawan</td></tr>
+        <tr><td>Kelas</td><td>:</td><td><?= $siswa['kelas'] ?></td></tr>
+        <tr><td>Tempat dan Tanggal Lahir</td><td>:</td><td><?= $siswa['tempat_lahir'] ?>, <?= date('d F Y', strtotime($siswa['tanggal_lahir'])) ?></td></tr>
+        <tr><td>Nama Orang Tua</td><td>:</td><td><?= $siswa['nama_orang_tua'] ?></td></tr>
         <tr><td>NISN</td><td>:</td><td><?= $siswa['nisn'] ?></td></tr>
-        <tr><td>Peminatan</td><td>:</td><td>Matematika</td></tr>
+        <tr><td>Jurusan</td><td>:</td><td><?= $siswa['jurusan'] ?></td></tr>
     </table>
 
     <div class="pernyataan-kiri">
