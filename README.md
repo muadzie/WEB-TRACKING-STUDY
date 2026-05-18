@@ -18,6 +18,8 @@
   <img src="https://img.shields.io/badge/SMA-PGRI%201%20Subang-0056A3?style=flat-square&logo=school&logoColor=white" alt="School Badge" />
 </p>
 
+![Landing Page](assets/landing_page.png)
+
 </div>
 
 ---
